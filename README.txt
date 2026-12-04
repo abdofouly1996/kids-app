@@ -1,0 +1,5 @@
+Yalla Nel3ab (kids games app) - installable web app
+Put ALL files in the root of the web folder (for GitHub Pages: the repo root, or /docs if you pick that).
+  index.html, app.js, app.css, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon.svg, .nojekyll
+No build step. No external requests. Works offline after the first visit.
+Open the page in Chrome on Android, menu (3 dots) > Install app / Add to Home screen.
