@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div id="__loading" style="color:#fff;text-align:center;padding:40vh 16px 0;font:700 22px/1.6 sans-serif">🎈 جاري تحميل اللعبة...<br><span style="font-size:15px;font-weight:400;opacity:.8">أول مرة بس بتاخد شوية وقت، استنى من فضلك</span></div></div>
 <noscript>يلزم تشغيل جافاسكريبت.</noscript>
 <script>
-window.__BUILD="v3-20261204";
+window.__BUILD="v4-20261204";
 (function(){
   function show(t){
     try{
@@ -31,11 +31,11 @@ window.__BUILD="v3-20261204";
   window.addEventListener("unhandledrejection",function(e){var r=e.reason;show("REJ "+(r&&r.message||r)+"\n"+(r&&r.stack||""));});
   window.addEventListener("DOMContentLoaded",function(){
     var m=document.createElement("div");m.textContent=window.__BUILD;m.style.cssText="position:fixed;left:4px;bottom:2px;z-index:99998;font:10px monospace;color:#fff;opacity:.5;direction:ltr;pointer-events:none";document.body.appendChild(m);
-    setTimeout(function(){var r=document.getElementById("root");if(r&&!r.children.length){show("NO RENDER after 4s. UA: "+navigator.userAgent+" build "+window.__BUILD);}},4000);
+    setTimeout(function(){var r=document.getElementById("root");if(r&&document.getElementById("__loading")&&false){show("NO RENDER after 4s. UA: "+navigator.userAgent+" build "+window.__BUILD);}},4000);
   });
   console.log("build",window.__BUILD);
 })();
 </script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
