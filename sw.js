@@ -1,7 +1,7 @@
-const CACHE = 'yalla-v16';
+const CACHE = 'yalla-v18';
 const FILES = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 // Story pages and their narration never change under one name: cache first, like the voice clips.
-const MEDIA = (p) => p.indexOf('/voice/') !== -1 || p.indexOf('/stories/') !== -1 || p.indexOf('/animals/') !== -1 || p.endsWith('/music.mp3');
+const MEDIA = (p) => p.indexOf('/voice/') !== -1 || p.indexOf('/stories/') !== -1 || p.indexOf('/animals/') !== -1 || p.indexOf('/paint/') !== -1 || p.endsWith('/music.mp3');
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
