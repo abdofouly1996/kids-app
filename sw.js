@@ -1,5 +1,5 @@
-const CACHE = 'yalla-v22';
-const FILES = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg','./paint/cat.png', './paint/elephant.png', './paint/fish.png', './paint/duck.png', './paint/house.png', './paint/car.png'];
+const CACHE = 'yalla-v25';
+const FILES = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg','./paint/cat.png', './paint/elephant.png', './paint/fish.png', './paint/duck.png', './paint/house.png', './paint/car.png', './game2.js'];
 // Story pages and their narration never change under one name: cache first, like the voice clips.
 const MEDIA = (p) => p.indexOf('/voice/') !== -1 || p.indexOf('/stories/') !== -1 || p.indexOf('/animals/') !== -1 || p.indexOf('/paint/') !== -1 || p.endsWith('/music.mp3');
 self.addEventListener('install', (e) => {
