@@ -38,7 +38,7 @@
 <div id="root"><div id="__loading" style="color:#fff;text-align:center;padding:40vh 16px 0;font:700 22px/1.6 sans-serif">🎈 جاري تحميل اللعبة...<br><span style="font-size:15px;font-weight:400;opacity:.8">أول مرة بس بتاخد شوية وقت، استنى من فضلك</span></div></div>
 <noscript>يلزم تشغيل جافاسكريبت.</noscript>
 <script>
-window.__BUILD="v27-20261222";
+window.__BUILD="v28-20261222";
 (function(){
   function show(t){
     try{
@@ -66,7 +66,7 @@ var ids=["cat","elephant","fish","duck","turtle","dog","rabbit","sheep","cow","l
 function warm(){try{var sw=navigator.serviceWorker;if(!sw)return;sw.ready.then(function(r){var w=r.active||sw.controller;if(w)w.postMessage({type:"warm",list:ids})}).catch(function(){})}catch(e){}}
 var i=0,n=6;
 function nx(){if(i>=n)return;var im=new Image();im.onload=im.onerror=function(){i++;setTimeout(nx,300)};im.src="paint/"+ids[i]+".png";}
-window.addEventListener("load",function(){setTimeout(nx,1200);setTimeout(warm,3000);setTimeout(warm,15000)});
+window.addEventListener("load",function(){setTimeout(nx,1200);setTimeout(warm,3000);setTimeout(warm,15000);setTimeout(warm,40000);document.addEventListener("visibilitychange",function(){if(!document.hidden)warm()})});
 })();
 </script>
 </body>
