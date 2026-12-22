@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="app.css?v=23">
 <style>
-.kg-retry{visibility:hidden;animation:kgretryshow 0s linear 9s forwards;margin:18px auto 0;display:block;background:#4f46e5;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,.45)}
+.kg-retry{visibility:hidden;animation:kgretryshow 0s linear 3s forwards;margin:18px auto 0;display:block;background:#4f46e5;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,.45)}
 @keyframes kgretryshow{to{visibility:visible}}
 </style>
 </head>
@@ -38,7 +38,7 @@
 <div id="root"><div id="__loading" style="color:#fff;text-align:center;padding:40vh 16px 0;font:700 22px/1.6 sans-serif">🎈 جاري تحميل اللعبة...<br><span style="font-size:15px;font-weight:400;opacity:.8">أول مرة بس بتاخد شوية وقت، استنى من فضلك</span></div></div>
 <noscript>يلزم تشغيل جافاسكريبت.</noscript>
 <script>
-window.__BUILD="v26-20261222";
+window.__BUILD="v27-20261222";
 (function(){
   function show(t){
     try{
@@ -56,14 +56,17 @@ window.__BUILD="v26-20261222";
   console.log("build",window.__BUILD);
 })();
 </script>
-<script src="app.js?v=26" defer></script>
-<script src="game2.js?v=26" defer></script>
+<script src="app.js?v=27" defer></script>
+<script src="game2.js?v=27" defer></script>
 <script>
 (function(){
 var ids=["cat","elephant","fish","duck","turtle","dog","rabbit","sheep","cow","lion","frog","horse","giraffe","bird","bear","butterfly","owl","monkey","dolphin","snail","house","car","tree","flower","balloon","icecream","cake","boat","apple","penguin","hippo","plane","bee","bus","ladybug","rocket","camel","train","zebra","robot","crocodile","moon","sun","umbrella","drum"];
-var i=0;
-function nx(){if(i>=ids.length)return;var im=new Image();im.onload=im.onerror=function(){i++;setTimeout(nx,200)};im.src="paint/"+ids[i]+".png";}
-window.addEventListener("load",function(){setTimeout(nx,1500)});
+// Warm the pages the child can open right now (instant), and ask the service worker to
+// download the rest into the offline cache a few at a time, resuming on the next visit.
+function warm(){try{var sw=navigator.serviceWorker;if(!sw)return;sw.ready.then(function(r){var w=r.active||sw.controller;if(w)w.postMessage({type:"warm",list:ids})}).catch(function(){})}catch(e){}}
+var i=0,n=6;
+function nx(){if(i>=n)return;var im=new Image();im.onload=im.onerror=function(){i++;setTimeout(nx,300)};im.src="paint/"+ids[i]+".png";}
+window.addEventListener("load",function(){setTimeout(nx,1200);setTimeout(warm,3000);setTimeout(warm,15000)});
 })();
 </script>
 </body>
