@@ -28,13 +28,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body>
 <div id="root"><div id="__loading" style="color:#fff;text-align:center;padding:40vh 16px 0;font:700 22px/1.6 sans-serif">🎈 جاري تحميل اللعبة...<br><span style="font-size:15px;font-weight:400;opacity:.8">أول مرة بس بتاخد شوية وقت، استنى من فضلك</span></div></div>
 <noscript>يلزم تشغيل جافاسكريبت.</noscript>
 <script>
-window.__BUILD="v21-20261206";
+window.__BUILD="v22-20261222";
 (function(){
   function show(t){
     try{
@@ -52,6 +52,14 @@ window.__BUILD="v21-20261206";
   console.log("build",window.__BUILD);
 })();
 </script>
-<script src="app.js?v=21" defer></script>
+<script src="app.js?v=22" defer></script>
+<script>
+(function(){
+var ids=["cat","elephant","fish","duck","turtle","dog","rabbit","sheep","cow","lion","frog","horse","giraffe","bird","bear","butterfly","owl","monkey","dolphin","snail","house","car","tree","flower","balloon","icecream","cake","boat"];
+var i=0;
+function nx(){if(i>=ids.length)return;var im=new Image();im.onload=im.onerror=function(){i++;setTimeout(nx,200)};im.src="paint/"+ids[i]+".png";}
+window.addEventListener("load",function(){setTimeout(nx,1500)});
+})();
+</script>
 </body>
 </html>
